@@ -25,3 +25,9 @@ Scan the QR code with Expo Go on your phone. You can also press `a` for an Andro
 - `src/components/CategoryCard.tsx` takes a `category` and an `onPress` callback.
 - Home loops over `categories` with `map` (using `id` as the key) and shows 2 cards per row with `flexWrap`.
 - Tapping a card shows an alert with the category name.
+
+### A3: Navigation (`assignment-3`)
+- The root `src/app/_layout.tsx` is a `Stack`, and `src/app/(tabs)/_layout.tsx` has the Home and Explore tabs.
+- There's one screen for every category: `src/app/category/[id].tsx`. It reads `id` with `useLocalSearchParams`, finds the category with `categories.find`, and sets the header title to `category?.name ?? 'Category'`.
+- On Home, the alert is replaced with `router.push({ pathname: '/category/[id]', params: { id } })`.
+- A wrong id like `/category/999` shows "Category not found" instead of crashing, and back goes to Home.
