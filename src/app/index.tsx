@@ -1,7 +1,17 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import CategoryCard from '@/components/CategoryCard';
+import { categories, type Category } from '@/data/categories';
 
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const trimmed = searchQuery.trim();
+
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert(category.name, `You tapped ${category.name}.`);
+  };
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
@@ -13,17 +23,33 @@ export default function HomeScreen() {
       </View>
 
       <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent}>
-        <TextInput
-          style={styles.search}
-          placeholder="Search notebooks, snacks, bottles..."
-          placeholderTextColor="#6B7F73"
-        />
+        <View style={styles.searchRow}>
+          <TextInput
+            style={styles.search}
+            placeholder="Search notebooks, snacks, bottles..."
+            placeholderTextColor="#6B7F73"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+          {searchQuery.length > 0 && (
+            <Pressable style={styles.clear} onPress={() => setSearchQuery('')} accessibilityLabel="Clear search">
+              <Text style={styles.clearText}>✕</Text>
+            </Pressable>
+          )}
+        </View>
+        {trimmed !== '' && <Text style={styles.preview}>Searching for: {trimmed}</Text>}
 
         <Text style={styles.sectionTitle}>Shop by Category</Text>
         <Text style={styles.sectionText}>
           Everything a student needs between lectures: stationery, snacks, study gear,
           bottles and room essentials. Pick a category to start browsing.
         </Text>
+
+        <View style={styles.grid}>
+          {categories.map((category) => (
+            <CategoryCard key={category.id} category={category} onPress={handleCategoryPress} />
+          ))}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -38,7 +64,14 @@ const styles = StyleSheet.create({
   tagline: { marginTop: 4, fontSize: 15, color: '#B7E4C7' },
   body: { flex: 1, backgroundColor: '#F6FBF7', borderTopLeftRadius: 24, borderTopRightRadius: 24 },
   bodyContent: { padding: 20 },
+  searchRow: { flexDirection: 'row', alignItems: 'center' },
+  clear: { marginLeft: -40, width: 40, height: 48, alignItems: 'center', justifyContent: 'center' },
+  clearText: { fontSize: 16, color: '#40614F' },
+  preview: { marginTop: 10, fontSize: 14, color: '#2D6A4F', fontStyle: 'italic' },
+  grid: { marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   search: {
+    flex: 1,
+    paddingRight: 40,
     height: 48,
     borderRadius: 12,
     borderWidth: 1,
