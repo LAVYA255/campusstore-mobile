@@ -31,3 +31,9 @@ Scan the QR code with Expo Go on your phone. You can also press `a` for an Andro
 - There's one screen for every category: `src/app/category/[id].tsx`. It reads `id` with `useLocalSearchParams`, finds the category with `categories.find`, and sets the header title to `category?.name ?? 'Category'`.
 - On Home, the alert is replaced with `router.push({ pathname: '/category/[id]', params: { id } })`.
 - A wrong id like `/category/999` shows "Category not found" instead of crashing, and back goes to Home.
+
+### A4: Products (`assignment-4`)
+- `src/data/products.ts` has the `Product` type and 12 products. Every `categoryId` matches a real category `id`. The price is stored as a number and the ₹ sign is only added on screen.
+- `src/components/ProductCard.tsx` takes `product` and `onAdd: (product: Product) => void`. Long names get cut off after 2 lines.
+- The category screen gets its products with `products.filter(p => p.categoryId === id)` and shows them with `ScrollView` + `map`.
+- ADD just shows an alert with the product name saying the cart is coming soon. There's no cart state.
