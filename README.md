@@ -105,6 +105,7 @@ type Product = {
 
 ## Screenshots
 
-![Home](docs/screenshots/home.png)
-![Snacks](docs/screenshots/category-snacks.png)
-![Empty category](docs/screenshots/category-empty.png)
+Taken on my phone in Expo Go (the gear button is Expo's dev menu, not part of the app).
+
+![Home](docs/screenshots/home.jpg)
+![Snacks](docs/screenshots/category-snacks.jpg)
