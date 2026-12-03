@@ -37,3 +37,74 @@ Scan the QR code with Expo Go on your phone. You can also press `a` for an Andro
 - `src/components/ProductCard.tsx` takes `product` and `onAdd: (product: Product) => void`. Long names get cut off after 2 lines.
 - The category screen gets its products with `products.filter(p => p.categoryId === id)` and shows them with `ScrollView` + `map`.
 - ADD just shows an alert with the product name saying the cart is coming soon. There's no cart state.
+
+### A5: FlatList catalog (`assignment-5`)
+- I replaced ScrollView + map with a 2-column `FlatList`: `data`, `renderItem`, `keyExtractor={item => item.id}`, `numColumns={2}` and `columnWrapperStyle` for the spacing between the two cards.
+- The category name and product count are in `ListHeaderComponent`.
+- I left Lab Corner with no products on purpose so the empty state ("Nothing here yet") can be seen. A wrong id still shows the separate "Category not found" screen.
+- ADD is still only an alert, and everything from A1 to A4 still works.
+
+## Navigation flow
+
+```text
+Root Stack
+ ├─ (tabs)
+ │   ├─ Home     search + category grid ── tap card ──┐
+ │   └─ Explore  placeholder                          │
+ └─ category/[id]  FlatList of products  <────────────┘
+                   wrong id -> "Category not found"
+```
+
+## Folder structure
+
+```text
+src/
+ ├─ app/
+ │   ├─ _layout.tsx          root Stack
+ │   ├─ (tabs)/
+ │   │   ├─ _layout.tsx      Home / Explore tabs
+ │   │   ├─ index.tsx        Home
+ │   │   └─ explore.tsx
+ │   └─ category/[id].tsx    category screen
+ ├─ components/
+ │   ├─ CategoryCard.tsx
+ │   └─ ProductCard.tsx
+ └─ data/
+     ├─ categories.ts
+     └─ products.ts
+```
+
+## Types
+
+```ts
+type Category = { id: string; name: string; image: string; emoji: string };
+
+type Product = {
+  id: string;
+  categoryId: string; // matches Category.id
+  name: string;
+  price: number;      // in rupees, ₹ is added in the UI
+  quantity: string;
+  image: string;
+};
+```
+
+## What I tested
+
+| Test | What should happen |
+| --- | --- |
+| Type "pen" in search | "Searching for: pen" and the ✕ button show up. Clearing hides both |
+| Type only spaces | No preview text |
+| Open each of the 6 categories | Right title, and only that category's products |
+| Open Lab Corner | "Nothing here yet", no crash |
+| Open `/category/999` | "Category not found", and back goes to Home |
+| Tap ADD | Alert with that product's name and "Cart is coming soon." |
+| No internet for images | Emoji / "No image" shown instead |
+
+`npm run typecheck` checks the TypeScript.
+
+## Screenshots
+
+![Home](docs/screenshots/home.png)
+![Snacks](docs/screenshots/category-snacks.png)
+![Empty category](docs/screenshots/category-empty.png)

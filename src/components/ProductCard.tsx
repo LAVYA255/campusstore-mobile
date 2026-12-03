@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   image: { width: '100%', aspectRatio: 1, borderRadius: 10, backgroundColor: '#D8F3DC' },
   fallback: { alignItems: 'center', justifyContent: 'center' },
   fallbackText: { color: '#40614F', fontSize: 12 },
-  name: { marginTop: 8, fontSize: 14, fontWeight: '600', color: '#1B4332', minHeight: 36 },
+  name: { marginTop: 8, fontSize: 14, lineHeight: 18, fontWeight: '600', color: '#1B4332', height: 36 },
   quantity: { marginTop: 2, fontSize: 12, color: '#6B7F73' },
   footer: { marginTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   price: { fontSize: 16, fontWeight: '700', color: '#1B4332' },

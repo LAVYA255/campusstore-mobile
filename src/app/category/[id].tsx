@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
 import { products, type Product } from '@/data/products';
@@ -25,28 +25,51 @@ export default function CategoryScreen() {
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <>
       <Stack.Screen options={{ title: category.name }} />
-      <Text style={styles.title}>{category.name}</Text>
-      <Text style={styles.text}>{categoryProducts.length} products</Text>
-      <View style={styles.list}>
-        {categoryProducts.map((product) => (
-          <View key={product.id} style={styles.item}>
-            <ProductCard product={product} onAdd={handleAdd} />
+      <FlatList
+        style={styles.screen}
+        contentContainerStyle={styles.content}
+        data={categoryProducts}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        columnWrapperStyle={styles.row}
+        renderItem={({ item }) => (
+          <View style={styles.item}>
+            <ProductCard product={item} onAdd={handleAdd} />
           </View>
-        ))}
-      </View>
-    </ScrollView>
+        )}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Text style={styles.title}>{category.name}</Text>
+            <Text style={styles.count}>{categoryProducts.length} products</Text>
+          </View>
+        }
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <Text style={styles.emoji}>{category.emoji}</Text>
+            <Text style={styles.emptyTitle}>Nothing here yet</Text>
+            <Text style={styles.text}>
+              {category.name} is a real category but has no products right now. Check back soon.
+            </Text>
+          </View>
+        }
+      />
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#F6FBF7' },
-  content: { padding: 16 },
+  content: { padding: 16, flexGrow: 1 },
+  row: { justifyContent: 'space-between', marginBottom: 12 },
+  item: { width: '48.5%' },
+  header: { marginBottom: 14 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: '#F6FBF7' },
+  empty: { alignItems: 'center', paddingTop: 48, paddingHorizontal: 12 },
   emoji: { fontSize: 56 },
   title: { fontSize: 24, fontWeight: '800', color: '#1B4332' },
-  text: { marginTop: 6, fontSize: 14, color: '#40614F' },
-  list: { marginTop: 14 },
-  item: { marginBottom: 12 },
+  emptyTitle: { marginTop: 12, fontSize: 18, fontWeight: '700', color: '#1B4332' },
+  count: { marginTop: 4, fontSize: 14, color: '#40614F' },
+  text: { marginTop: 6, fontSize: 14, textAlign: 'center', color: '#40614F' },
 });
