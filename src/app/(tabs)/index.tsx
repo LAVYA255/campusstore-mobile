@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryCard from '@/components/CategoryCard';
+import ProductCard from '@/components/ProductCard';
 import { categories, type Category } from '@/data/categories';
-import { products } from '@/data/products';
+import { products, type Product } from '@/data/products';
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
   const trimmed = searchQuery.trim();
   const query = trimmed.toLowerCase();
+
+  // products whose name has the search text in it (only when something is typed)
+  const matchingProducts =
+    query === '' ? [] : products.filter((product) => product.name.toLowerCase().includes(query));
 
   // show a category if its name matches, or if any of its products match
   const visibleCategories = categories.filter(
@@ -20,6 +25,10 @@ export default function HomeScreen() {
         (product) => product.categoryId === category.id && product.name.toLowerCase().includes(query),
       ),
   );
+
+  const handleAdd = (product: Product) => {
+    Alert.alert(product.name, 'Cart is coming soon.');
+  };
 
   const handleCategoryPress = (category: Category) => {
     router.push({ pathname: '/category/[id]', params: { id: category.id } });
@@ -52,11 +61,26 @@ export default function HomeScreen() {
         </View>
         {trimmed !== '' && <Text style={styles.preview}>Searching for: {trimmed}</Text>}
 
+        {matchingProducts.length > 0 && (
+          <>
+            <Text style={styles.sectionTitle}>Products ({matchingProducts.length})</Text>
+            <View style={styles.grid}>
+              {matchingProducts.map((product) => (
+                <View key={product.id} style={styles.productItem}>
+                  <ProductCard product={product} onAdd={handleAdd} />
+                </View>
+              ))}
+            </View>
+          </>
+        )}
+
         <Text style={styles.sectionTitle}>Shop by Category</Text>
-        <Text style={styles.sectionText}>
-          Everything a student needs between lectures: stationery, snacks, study gear,
-          bottles and room essentials. Pick a category to start browsing.
-        </Text>
+        {trimmed === '' && (
+          <Text style={styles.sectionText}>
+            Everything a student needs between lectures: stationery, snacks, study gear,
+            bottles and room essentials. Pick a category to start browsing.
+          </Text>
+        )}
 
         <View style={styles.grid}>
           {visibleCategories.map((category) => (
@@ -98,6 +122,7 @@ const styles = StyleSheet.create({
     color: '#1B4332',
   },
   sectionTitle: { marginTop: 24, fontSize: 20, fontWeight: '700', color: '#1B4332' },
+  productItem: { width: '48%', marginBottom: 14 },
   noResults: { marginTop: 8, fontSize: 14, textAlign: 'center', color: '#40614F' },
   sectionText: { marginTop: 6, fontSize: 14, lineHeight: 20, color: '#40614F' },
 });
