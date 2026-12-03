@@ -43,6 +43,7 @@ Scan the QR code with Expo Go on your phone. You can also press `a` for an Andro
 - The category name and product count are in `ListHeaderComponent`.
 - I left Lab Corner with no products on purpose so the empty state ("Nothing here yet") can be seen. A wrong id still shows the separate "Category not found" screen.
 - ADD is still only an alert, and everything from A1 to A4 still works.
+- Search now actually filters the Home grid. A category shows if its name matches or if one of its products matches (e.g. "pen" shows Stationery because of Gel Pens). If nothing matches, it says so.
 
 ## Navigation flow
 
@@ -93,7 +94,8 @@ type Product = {
 
 | Test | What should happen |
 | --- | --- |
-| Type "pen" in search | "Searching for: pen" and the ✕ button show up. Clearing hides both |
+| Type "pen" in search | "Searching for: pen" and ✕ show up, and only Stationery is left. Clearing brings all categories back |
+| Type "xyz" | "Nothing matches" message |
 | Type only spaces | No preview text |
 | Open each of the 6 categories | Right title, and only that category's products |
 | Open Lab Corner | "Nothing here yet", no crash |

@@ -4,11 +4,22 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryCard from '@/components/CategoryCard';
 import { categories, type Category } from '@/data/categories';
+import { products } from '@/data/products';
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
   const trimmed = searchQuery.trim();
+  const query = trimmed.toLowerCase();
+
+  // show a category if its name matches, or if any of its products match
+  const visibleCategories = categories.filter(
+    (category) =>
+      category.name.toLowerCase().includes(query) ||
+      products.some(
+        (product) => product.categoryId === category.id && product.name.toLowerCase().includes(query),
+      ),
+  );
 
   const handleCategoryPress = (category: Category) => {
     router.push({ pathname: '/category/[id]', params: { id: category.id } });
@@ -48,10 +59,13 @@ export default function HomeScreen() {
         </Text>
 
         <View style={styles.grid}>
-          {categories.map((category) => (
+          {visibleCategories.map((category) => (
             <CategoryCard key={category.id} category={category} onPress={handleCategoryPress} />
           ))}
         </View>
+        {visibleCategories.length === 0 && (
+          <Text style={styles.noResults}>Nothing matches "{trimmed}". Try "pen" or "bottle".</Text>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -84,5 +98,6 @@ const styles = StyleSheet.create({
     color: '#1B4332',
   },
   sectionTitle: { marginTop: 24, fontSize: 20, fontWeight: '700', color: '#1B4332' },
+  noResults: { marginTop: 8, fontSize: 14, textAlign: 'center', color: '#40614F' },
   sectionText: { marginTop: 6, fontSize: 14, lineHeight: 20, color: '#40614F' },
 });
